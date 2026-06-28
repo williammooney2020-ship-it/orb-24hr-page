@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Orb 24-Hour Page — see your new website before you pay a cent</title>
+<meta name="description" content="Orb builds one polished single-page website — matched to your business, your colors, your services — and sends you a live link within 24 hours. You only pay if you love it. Founding price $149." />
+<link rel="canonical" href="https://orb-24hr-page.vercel.app/" />
+<meta property="og:title" content="Orb 24-Hour Page — see it before you pay" />
+<meta property="og:description" content="A custom one-page website, live in 24 hours. You see it working first. Pay only if you love it. Founding price $149." />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary_large_image" />
+<style>
+  :root{
+    --bg:#08080c;--panel:#121319;--panel2:#1a1c25;--ink:#eef1f7;--muted:#9aa3b5;
+    --line:#23262f;--accent:#5b8cff;--ok:#34d399;--gold:#fbbf24;--cyan:#5bd6ff;
+    --radius:16px;--mono:ui-monospace,SFMono-Regular,Menlo,monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:var(--ink);background:radial-gradient(1200px 700px at 50% -15%,#13213f 0,transparent 60%),var(--bg)}
+  a{color:inherit}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 22px}
+  .btn{display:inline-flex;align-items:center;gap:8px;cursor:pointer;border:0;border-radius:12px;
+    font:16px/1 inherit;font-weight:650;padding:15px 26px;text-decoration:none;
+    background:linear-gradient(180deg,#6b97ff,#3f6dff);color:#fff;box-shadow:0 6px 24px rgba(63,109,255,.35)}
+  .btn:hover{opacity:.94;transform:translateY(-1px)}
+  .btn.ghost{background:none;border:1px solid var(--line);color:var(--ink);box-shadow:none}
+  .btn.ghost:hover{border-color:var(--accent);color:var(--accent)}
+  .sub{color:var(--muted)}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--cyan);
+    border:1px solid rgba(91,214,255,.25);background:rgba(91,214,255,.06);padding:6px 13px;border-radius:999px;font-weight:600}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 10px var(--ok)}
+
+  /* Hero */
+  header{padding:30px 0 10px}
+  .nav{display:flex;align-items:center;justify-content:space-between}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.2px}
+  .mark{width:26px;height:26px;border-radius:50%;border:2.5px solid var(--accent);position:relative;flex:none}
+  .mark:after{content:"";position:absolute;inset:5px;border-radius:50%;border:2px solid rgba(91,140,255,.6)}
+  .hero{padding:54px 0 30px;text-align:center}
+  .hero h1{font-size:clamp(34px,6vw,58px);line-height:1.05;letter-spacing:-1.2px;margin:18px auto 0;max-width:880px;font-weight:800}
+  .hero h1 .g{background:linear-gradient(120deg,#7aa0ff,#5bd6ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p.lede{font-size:clamp(17px,2.4vw,21px);color:#c4ccdc;max-width:680px;margin:22px auto 0}
+  .cta-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+  .undercta{margin-top:14px;font-size:14px;color:var(--muted)}
+
+  /* Stat ribbon */
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:46px 0}
+  .stat{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px 18px;text-align:center}
+  .stat .n{font-size:34px;font-weight:800;letter-spacing:-1px;background:linear-gradient(120deg,#7aa0ff,#5bd6ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .stat .l{font-size:13px;color:var(--muted);margin-top:6px;line-height:1.4}
+
+  section{padding:44px 0}
+  .h2{font-size:clamp(26px,4vw,38px);font-weight:800;letter-spacing:-.8px;text-align:center;margin:0 0 8px}
+  .lead{color:var(--muted);text-align:center;max-width:620px;margin:0 auto 34px}
+
+  /* Steps */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  @media(max-width:820px){.steps{grid-template-columns:1fr 1fr}}
+  @media(max-width:520px){.steps{grid-template-columns:1fr}.stats{grid-template-columns:1fr}}
+  .step{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+  .step .num{width:30px;height:30px;border-radius:9px;background:rgba(91,140,255,.15);color:var(--accent);
+    font-weight:800;display:flex;align-items:center;justify-content:center;font-size:15px;margin-bottom:12px}
+  .step h3{margin:0 0 6px;font-size:17px}
+  .step p{margin:0;font-size:14.5px;color:var(--muted)}
+
+  /* Scope */
+  .scope{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:700px){.scope{grid-template-columns:1fr}}
+  .scope .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+  .scope h3{margin:0 0 14px;font-size:15px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted)}
+  .scope ul{margin:0;padding:0;list-style:none}
+  .scope li{padding:7px 0 7px 28px;position:relative;font-size:15px}
+  .scope li:before{position:absolute;left:0;top:7px;font-weight:700}
+  .scope .yes li:before{content:"✓";color:var(--ok)}
+  .scope .no li{color:var(--muted)}
+  .scope .no li:before{content:"–";color:#5a6075}
+  .note{font-size:13.5px;color:var(--muted);text-align:center;margin-top:16px}
+
+  /* Pricing */
+  .tiers{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;align-items:start}
+  @media(max-width:820px){.tiers{grid-template-columns:1fr}}
+  .tier{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:26px;display:flex;flex-direction:column}
+  .tier.feature{border-color:rgba(91,140,255,.55);box-shadow:0 0 0 1px rgba(91,140,255,.25),0 10px 40px rgba(63,109,255,.15)}
+  .tier .tag{font-size:12px;font-weight:700;color:var(--cyan);text-transform:uppercase;letter-spacing:.6px}
+  .tier .name{font-size:19px;font-weight:700;margin:4px 0 2px}
+  .tier .price{font-size:40px;font-weight:800;letter-spacing:-1px;margin:8px 0 2px}
+  .tier .price small{font-size:15px;font-weight:600;color:var(--muted)}
+  .tier .turn{font-size:13px;color:var(--cyan);margin-bottom:14px}
+  .tier ul{margin:0 0 18px;padding:0;list-style:none;flex:1}
+  .tier li{padding:6px 0 6px 24px;position:relative;font-size:14px}
+  .tier li:before{content:"✓";position:absolute;left:0;color:var(--ok);font-weight:700}
+  .tier .btn{width:100%;justify-content:center}
+  .paynote{font-size:12.5px;color:var(--muted);text-align:center;margin-top:10px}
+
+  /* Guarantee */
+  .guarantee{background:linear-gradient(135deg,#10182e,#0d1019);border:1px solid #243056;border-radius:20px;padding:36px}
+  .guarantee h2{margin:0 0 12px;font-size:26px;letter-spacing:-.5px}
+  .guarantee p{color:#c4ccdc;margin:0 0 14px}
+  .gbox{background:rgba(91,140,255,.08);border:1px solid rgba(91,140,255,.2);border-radius:12px;padding:16px 18px;font-size:14.5px;color:#cfd6e6;margin-top:8px}
+
+  /* FAQ */
+  .faq details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:4px 20px;margin-bottom:10px}
+  .faq summary{cursor:pointer;font-weight:650;padding:16px 0;list-style:none;font-size:16px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary:after{content:"+";color:var(--accent);font-size:22px;font-weight:400}
+  .faq details[open] summary:after{content:"–"}
+  .faq p{margin:0 0 18px;color:var(--muted);font-size:15px}
+
+  /* Form */
+  .order{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:30px}
+  .order h2{margin:0 0 6px;text-align:center;font-size:28px;letter-spacing:-.6px}
+  .fgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+  @media(max-width:600px){.fgrid{grid-template-columns:1fr}}
+  .field{display:flex;flex-direction:column;gap:6px}
+  .field.full{grid-column:1/-1}
+  label{font-size:13.5px;color:var(--muted);font-weight:600}
+  label .req{color:var(--accent)}
+  input,select,textarea{background:var(--panel2);border:1px solid var(--line);color:var(--ink);
+    border-radius:10px;padding:12px 14px;font:inherit;font-size:15px;outline:none;width:100%}
+  input:focus,select:focus,textarea:focus{border-color:var(--accent)}
+  textarea{resize:vertical;min-height:70px}
+  .submitwrap{margin-top:20px;text-align:center}
+  .submitwrap .btn{font-size:17px;padding:16px 34px}
+  #formMsg{margin-top:16px;text-align:center;font-size:15px;display:none}
+  #formMsg.ok{display:block;color:var(--ok)}
+  #formMsg.err{display:block;color:#f87171}
+
+  footer{padding:40px 0 60px;text-align:center;color:#6b7385;font-size:13px;border-top:1px solid var(--line);margin-top:30px}
+  footer a{color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="nav">
+      <div class="brand"><span class="mark"></span> Orb Intelligence</div>
+      <a href="#order" class="btn ghost" style="padding:11px 18px">Get my free preview</a>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <div class="hero">
+    <span class="eyebrow"><span class="dot"></span> Build-first. You see it before you pay.</span>
+    <h1>See your new website <span class="g">working before you pay a cent.</span></h1>
+    <p class="lede">Orb builds one polished, single-purpose web page — matched to your actual business, your colors, your services — and sends you a live link within 24 hours. You open it, click it, test it. You only pay if you love it.</p>
+    <div class="cta-row">
+      <a href="#order" class="btn">Get my free preview →</a>
+      <a href="#how" class="btn ghost">How it works</a>
+    </div>
+    <div class="undercta">No deposit. No contract. No risk. A real, live page in a day.</div>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats">
+    <div class="stat"><div class="n">26</div><div class="l">polished web tools already built & deployed live</div></div>
+    <div class="stat"><div class="n">24 hrs</div><div class="l">from your details to a live, testable page</div></div>
+    <div class="stat"><div class="n">$0</div><div class="l">what you risk — you see it before you pay</div></div>
+  </div>
+
+  <!-- HOW IT WORKS -->
+  <section id="how">
+    <h2 class="h2">How it works</h2>
+    <p class="lead">Four steps. The page exists before money does.</p>
+    <div class="steps">
+      <div class="step"><div class="num">1</div><h3>Tell us the facts</h3><p>Your business name, what you do, the services to feature, and how customers reach you. About five minutes. We confirm everything back — nothing is guessed.</p></div>
+      <div class="step"><div class="num">2</div><h3>We build it for real</h3><p>Orb builds your actual page — styled to match your business, not a stock template. Mobile-responsive, fast, with a working action button.</p></div>
+      <div class="step"><div class="num">3</div><h3>You see it live</h3><p>Within 24 hours you get a real URL. Open it on your phone, click the button, send it to a friend. The finished page — not a mockup.</p></div>
+      <div class="step"><div class="num">4</div><h3>Pay only if yes</h3><p>Love it? Pay the link and we connect your domain (or hand you a live hosted URL). Don't love it? Pay nothing, owe nothing. No forms.</p></div>
+    </div>
+  </section>
+
+  <!-- SCOPE -->
+  <section>
+    <h2 class="h2">What you get</h2>
+    <p class="lead">One job, done properly. Exactly what's included — and what isn't — so there are no surprises.</p>
+    <div class="scope">
+      <div class="card"><h3>Included</h3>
+        <ul class="yes">
+          <li>One single-purpose page — landing, services, booking/contact, menu, or lead-capture</li>
+          <li>Styled to match your own look and feel — your colors, your vibe, mobile-responsive, fast</li>
+          <li>Your real, confirmed business name, services, and contact details</li>
+          <li>A working primary action button — Call, Text, Email, or a booking link</li>
+          <li>A live URL you can open and test before paying anything</li>
+          <li>On purchase: connected to your own domain, or a live Orb-hosted URL</li>
+          <li>One batch of revisions, submitted together within 7 days</li>
+          <li>Delivered live within 24 hours, guaranteed</li>
+        </ul>
+      </div>
+      <div class="card"><h3>Not included (we'll say so honestly)</h3>
+        <ul class="no">
+          <li>Multi-page or full marketing sites — a higher tier, quoted separately</li>
+          <li>Logins, accounts, or authentication</li>
+          <li>Databases or custom backend logic</li>
+          <li>E-commerce, shopping carts, or inventory</li>
+          <li>Logo design, custom illustration, or brand-identity work</li>
+          <li>Ongoing open-ended content changes — optional Care Plan</li>
+          <li>SEO campaigns, email marketing, or ad management</li>
+        </ul>
+      </div>
+    </div>
+    <p class="note">If your project needs something on the right-hand list, we'll tell you up front rather than overpromise.</p>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing">
+    <h2 class="h2">Pricing</h2>
+    <p class="lead">Simple and fixed. You always see the page live before any of these numbers apply to you.</p>
+    <div class="tiers">
+      <div class="tier feature">
+        <span class="tag">Founding · first 5 only</span>
+        <div class="name">Founding Page</div>
+        <div class="price">$149</div>
+        <div class="turn">Live in 24 hours</div>
+        <ul>
+          <li>One page, styled to match your business</li>
+          <li>Mobile-responsive, live URL you test first</li>
+          <li>Your confirmed name, services & action button</li>
+          <li>Connected to your domain, or a live Orb URL</li>
+          <li>One batch of revisions (within 7 days)</li>
+          <li>See it live before you pay — don't love it, pay nothing</li>
+        </ul>
+        <a href="#order" class="btn">Start — free preview</a>
+        <div class="paynote">Approved your preview? <a href="https://buy.stripe.com/8x200l5JS3SnfHr5YE6wE02" style="color:var(--cyan)">Pay $149 here →</a></div>
+      </div>
+      <div class="tier">
+        <span class="tag">List price</span>
+        <div class="name">The 24-Hour Page</div>
+        <div class="price">$399</div>
+        <div class="turn">Live in 24–48 hours</div>
+        <ul>
+          <li>Everything in the Founding Page</li>
+          <li>Custom copy pass around your key message</li>
+          <li>Lead-capture form wired to your email</li>
+          <li>Priority same-day build</li>
+          <li>One batch of revisions (within 7 days)</li>
+          <li>See it live before you pay</li>
+        </ul>
+        <a href="#order" class="btn ghost">Start — free preview</a>
+        <div class="paynote">Approved? <a href="https://buy.stripe.com/bJedRb3BK60v2UFdr66wE03" style="color:var(--cyan)">Pay $399 here →</a></div>
+      </div>
+      <div class="tier">
+        <span class="tag">Optional add-on</span>
+        <div class="name">Care Plan</div>
+        <div class="price">$49<small> /mo</small></div>
+        <div class="turn">Changes within 48 hours</div>
+        <ul>
+          <li>Up to 2 small changes per month</li>
+          <li>48-hour turnaround on those changes</li>
+          <li>Hosting & uptime handled for you</li>
+          <li>Billed monthly, cancel anytime</li>
+        </ul>
+        <a href="#order" class="btn ghost">Add after your build</a>
+        <div class="paynote">Available once your page is live.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROOF -->
+  <section>
+    <h2 class="h2">This isn't a promise. It's a production line.</h2>
+    <p class="lead">Orb has already designed, built, and deployed <b style="color:var(--ink)">26 polished, single-purpose web tools</b> — live on the internet, fast, professional. Same engine, same standard of finish, now pointed at your business page. That's the difference between a freelancer who <i>says</i> they can build fast and a system that has already shipped 26 times.</p>
+    <p class="note">We're newer to building pages <i>for clients</i> — which is exactly why the first five are $149, and why you never pay for a page you haven't already seen working.</p>
+  </section>
+
+  <!-- GUARANTEE -->
+  <section>
+    <div class="guarantee">
+      <h2>The guarantee: see it live before you pay.</h2>
+      <p>Orb builds your page from details you've confirmed are correct, sends you a working link first, and only asks for payment if you say yes. If you don't love it, you pay nothing and owe nothing. No forms, no cancellation calls, no fine print.</p>
+      <p>The speed promise covers the part Orb controls: your page is live and testable on an Orb URL within 24 hours, or the build is free. Once you send domain access, we connect it within 48 hours — with one honest caveat: how fast your domain goes live <i>after that</i> is set by your registrar, not by us.</p>
+      <div class="gbox"><b>Why we can afford this:</b> A freelancer who already spent six hours on your job can't hand it back for free. Orb's build cost is near zero, so a real money-back guarantee isn't a gimmick for us — it's just how we work. You carry none of the risk, because we don't need you to.</div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq">
+    <h2 class="h2">Straight answers</h2>
+    <p class="lead">&nbsp;</p>
+    <details><summary>Do I really pay nothing if I don't like it?</summary><p>Yes. You see the finished page on a live URL first. If it's not right, you walk away owing nothing — no deposit was ever taken, and there's nothing to cancel.</p></details>
+    <details><summary>How can it possibly be live in 24 hours?</summary><p>Because the building is the fast part. Once you confirm the few facts that matter, the page is built and deployed quickly. The 24 hours is a real, guaranteed window — not a "we'll try."</p></details>
+    <details><summary>Is this just a template with my name dropped in?</summary><p>No. We confirm your actual services and match your real look — your colors and feel, not a forced house style. That's why we ask you to confirm a few facts up front instead of guessing.</p></details>
+    <details><summary>What if I want changes?</summary><p>One batch of revisions is included — gather your feedback, send it together within 7 days, and we regenerate the page. Want ongoing tweaks after that? The $49/month Care Plan covers up to 2 small changes a month.</p></details>
+    <details><summary>What's NOT included?</summary><p>This is one focused page — not a full multi-page site, online store, login system, or logo design. If you need those, we'll tell you honestly and point you to the right option.</p></details>
+    <details><summary>I don't have a domain. Is that a problem?</summary><p>Not at all. If you have a domain, we connect your page to it. If you don't, we hand you a live, working Orb-hosted URL you can use and share right away.</p></details>
+  </section>
+
+  <!-- ORDER FORM -->
+  <section id="order">
+    <div class="order">
+      <h2>Get your free preview</h2>
+      <p class="sub" style="text-align:center;margin:0 auto;max-width:560px">Send the details below. Orb builds your page and sends a live link within 24 hours. You only pay if you love it — there's nothing to lose but five minutes.</p>
+      <form id="orderForm">
+        <div class="fgrid">
+          <div class="field"><label>Business name <span class="req">*</span></label><input name="businessName" required placeholder="Exactly as it should appear" /></div>
+          <div class="field"><label>What you do, in one line <span class="req">*</span></label><input name="what" required placeholder="e.g. Mobile car detailing in Leeds" /></div>
+          <div class="field full"><label>The 3–4 services or items to feature <span class="req">*</span></label><input name="services" required placeholder="So the page is right, not guessed" /></div>
+          <div class="field"><label>Phone / text number</label><input name="phone" placeholder="How customers reach you" /></div>
+          <div class="field"><label>Email <span class="req">*</span></label><input name="email" type="email" required placeholder="So we can send your live link" /></div>
+          <div class="field"><label>Main action for visitors</label>
+            <select name="primaryAction">
+              <option value="">Choose…</option>
+              <option>Call</option><option>Text</option><option>Book</option><option>Message / Email</option>
+            </select>
+          </div>
+          <div class="field"><label>Which page is this for?</label>
+            <select name="tier">
+              <option value="Founding $149">Founding Page — $149</option>
+              <option value="24-Hour $399">The 24-Hour Page — $399</option>
+              <option value="Not sure yet">Not sure yet</option>
+            </select>
+          </div>
+          <div class="field full"><label>Your colors, logo, or an existing page/Instagram (so we match your look)</label><input name="look" placeholder="Paste a link, or describe your vibe" /></div>
+          <div class="field full"><label>The one thing the page should say loudest</label><textarea name="loudest" placeholder="Your strongest message or offer"></textarea></div>
+        </div>
+        <div class="submitwrap">
+          <button type="submit" class="btn" id="submitBtn">Build my free preview →</button>
+          <div id="formMsg"></div>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    A real, live URL in 24 hours. No deposit. No contract. Pay only if you say yes.<br><br>
+    Built by <b>Orb Intelligence</b> — the same engine behind
+    <a href="https://ios-iap-configurator.vercel.app/" rel="noopener">26 live developer tools</a>.
+  </footer>
+
+</div>
+
+<script>
+const ENDPOINT = "https://valiant-spontaneity-production-737c.up.railway.app/api/orders";
+const form = document.getElementById("orderForm");
+const btn = document.getElementById("submitBtn");
+const msg = document.getElementById("formMsg");
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  msg.className = ""; msg.textContent = "";
+  const data = Object.fromEntries(new FormData(form).entries());
+  data.service = "Orb 24-Hour Page";
+  btn.disabled = true; btn.textContent = "Sending…";
+  try {
+    const r = await fetch(ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data),
+    });
+    if (!r.ok) throw new Error("bad status");
+    msg.className = "ok";
+    msg.textContent = "Got it. Orb is building your preview — you'll get a live link within 24 hours at the email you gave. Nothing to pay unless you love it.";
+    form.reset();
+    btn.textContent = "Preview requested ✓";
+  } catch (err) {
+    msg.className = "err";
+    msg.textContent = "Something went wrong sending that — please try again in a moment.";
+    btn.disabled = false; btn.textContent = "Build my free preview →";
+  }
+});
+</script>
+</body>
+</html>
